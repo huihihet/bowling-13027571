@@ -22,6 +22,17 @@ class BowlingGameTest {
     }
 
     @Test
+    @DisplayName("스트라이크 이후 두 투구가 보너스로 더해진다")
+    void oneStrike() {
+        game.roll(10); // 스트라이크
+        game.roll(3);
+        game.roll(4);
+        rollMany(16, 0);
+
+        assertEquals(24, game.score());
+    }
+
+    @Test
     @DisplayName("스페어 이후 첫 투구가 보너스로 더해진다")
     void oneSpare() {
         game.roll(5);
