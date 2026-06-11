@@ -8,6 +8,10 @@ public class BowlingGame {
     }
 
     public int score() {
-        return 0;
+        int score = 0;
+        for (int i = 0; i < currentRoll; i++) {
+            score += rolls[i];
+        }
+        return score;
     }
 }
