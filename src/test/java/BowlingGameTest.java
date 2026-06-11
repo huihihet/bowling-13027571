@@ -22,6 +22,17 @@ class BowlingGameTest {
     }
 
     @Test
+    @DisplayName("스페어 이후 첫 투구가 보너스로 더해진다")
+    void oneSpare() {
+        game.roll(5);
+        game.roll(5); // 스페어
+        game.roll(3);
+        rollMany(17, 0);
+
+        assertEquals(16, game.score());
+    }
+
+    @Test
     @DisplayName("모든 투구가 1점이면 총점은 20이다")
     void allOnes() {
         rollMany(20, 1);
