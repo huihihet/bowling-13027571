@@ -22,6 +22,14 @@ class BowlingGameTest {
     }
 
     @Test
+    @DisplayName("12번 연속 스트라이크의 총점은 300이다")
+    void perfectGame() {
+        rollMany(12, 10);
+
+        assertEquals(300, game.score());
+    }
+
+    @Test
     @DisplayName("스트라이크 이후 두 투구가 보너스로 더해진다")
     void oneStrike() {
         game.roll(10); // 스트라이크
