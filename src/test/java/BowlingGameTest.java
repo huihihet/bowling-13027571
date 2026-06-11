@@ -21,6 +21,14 @@ class BowlingGameTest {
         assertEquals(0, game.score());
     }
 
+    @Test
+    @DisplayName("모든 투구가 1점이면 총점은 20이다")
+    void allOnes() {
+        rollMany(20, 1);
+
+        assertEquals(20, game.score());
+    }
+
     private void rollMany(int times, int pins) {
         for (int i = 0; i < times; i++) {
             game.roll(pins);
